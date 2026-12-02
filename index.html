@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover herbal tea blends matched to your taste and daily routine.">
+  <title>HerbalTea AI | Find Your Perfect Blend</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#home"><span class="brand-mark">✿</span><span>herbal<span class="brand-light">tea</span><small>YOUR DAILY RITUAL</small></span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+  <nav id="mainNav">
+    <a href="#home">Home</a><a href="#discover">Find your tea</a><a href="#collection">Our blends</a><a href="#about">About</a>
+    <button class="cart-button" id="cartOpen">Bag <span id="cartCount">0</span></button>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-copy">
+    <p class="eyebrow">A LITTLE NATURE IN EVERY CUP</p>
+    <h1>Find the blend<br>that feels <em>like you.</em></h1>
+    <p class="hero-text">Explore thoughtfully paired herbs, discover new flavours and make your everyday tea ritual your own.</p>
+    <div class="hero-actions"><a class="btn btn-primary" href="#discover">Find my perfect tea <span>→</span></a><a class="text-link" href="#collection">Explore our blends</a></div>
+    <div class="hero-note"><span>✦</span> Simple ingredients. Thoughtful blends. Your kind of tea.</div>
+  </div>
+  <div class="hero-art" role="img" aria-label="Herbal tea cup with fresh herbs">
+    <div class="sun-disc"></div><div class="hero-leaf leaf-one">❧</div><div class="hero-leaf leaf-two">❧</div>
+    <div class="tea-cup"><div class="tea-liquid"></div><div class="cup-handle"></div><div class="cup-steam">〰</div></div>
+    <div class="herb-sprig">🌿</div><div class="art-label">Brew a moment<br>for yourself</div>
+  </div>
+</section>
+
+<section class="benefits">
+  <div><span>✿</span><strong>Herb-led blends</strong><small>Explore familiar botanicals</small></div>
+  <div><span>⌁</span><strong>Made for your taste</strong><small>Recommendations by preference</small></div>
+  <div><span>♡</span><strong>Your daily ritual</strong><small>Make time for a mindful cup</small></div>
+</section>
+
+<section class="section discover-section" id="discover">
+  <div class="section-heading">
+    <p class="eyebrow">YOUR PERSONAL TEA FINDER</p>
+    <h2>What are you in the mood for?</h2>
+    <p>Tell us what you enjoy. We'll match your preferences with blends from our collection.</p>
+  </div>
+  <form id="teaQuiz" class="quiz-card">
+    <div class="quiz-progress"><span id="stepLabel">YOUR PREFERENCES</span><span>01 / 01</span></div>
+    <div class="form-grid">
+      <label>What kind of tea moment do you want?
+        <select id="purpose"><option value="any">Surprise me</option><option value="calm">A quiet, calming moment</option><option value="refresh">Something refreshing</option><option value="digest">After-meal sipping</option><option value="warm">A warming, cosy cup</option><option value="daily">Everyday herbal tea</option></select>
+      </label>
+      <label>Which flavour do you prefer?
+        <select id="taste"><option value="any">Open to anything</option><option value="spicy">Spicy & warming</option><option value="fresh">Fresh & minty</option><option value="citrus">Bright & citrusy</option><option value="mild">Mild & gentle</option><option value="earthy">Earthy & rich</option></select>
+      </label>
+      <label>Choose an ingredient you like
+        <select id="ingredient"><option value="any">No preference</option><option value="tulsi">Tulsi</option><option value="ginger">Ginger</option><option value="turmeric">Turmeric</option><option value="mint">Mint</option><option value="lemongrass">Lemongrass</option><option value="cinnamon">Cinnamon</option><option value="chamomile">Chamomile</option></select>
+      </label>
+      <label>When will you enjoy your tea?
+        <select id="time"><option value="any">Any time</option><option value="morning">Morning</option><option value="afternoon">Afternoon</option><option value="evening">Evening</option><option value="night">Before bedtime</option></select>
+      </label>
+    </div>
+    <label class="check-row"><input type="checkbox" id="caffeineFree" checked> Prefer caffeine-free blends</label>
+    <button class="btn btn-primary quiz-submit" type="submit">Show my recommendations <span>→</span></button>
+    <div id="recommendations" class="recommendations" aria-live="polite"></div>
+  </form>
+</section>
+
+<section class="section collection-section" id="collection">
+  <div class="section-heading split-heading"><div><p class="eyebrow">THE HERBAL COLLECTION</p><h2>Meet your new favourites.</h2></div><p>Simple, familiar ingredients brought together for lovely everyday flavours.</p></div>
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<section class="quote-band" id="about"><p class="eyebrow">A MORE MINDFUL CUP</p><h2>Good tea is a small pause<br>in a busy day.</h2><p>Discover herbs, experiment with flavours and create a ritual that suits you.</p></section>
+
+<section class="section assistant-section" id="assistant">
+  <div class="assistant-intro"><p class="eyebrow">A LITTLE HELP FROM HERBALTEA</p><h2>Ask our tea guide.</h2><p>Have a question about ingredients, flavour or brewing? Try our simple on-page tea guide.</p><p class="small-note">This is a basic informational demo, not a medical advice service.</p></div>
+  <div class="chat-card"><div class="chat-title"><span class="online-dot"></span><div><strong>Herbal tea guide</strong><small>Here to help you explore</small></div></div><div id="chatMessages" class="chat-messages"><div class="bot-message">Hello! 🌿 Ask me about tea ingredients, brewing tips or flavour combinations.</div></div><form id="chatForm" class="chat-input"><input id="chatInput" placeholder="Ask about herbal tea..." aria-label="Your question"><button aria-label="Send message">➤</button></form></div>
+</section>
+</main>
+
+<footer><a class="brand footer-brand" href="#home"><span class="brand-mark">✿</span><span>herbal<span class="brand-light">tea</span><small>YOUR DAILY RITUAL</small></span></a><p>Explore thoughtfully. Sip mindfully.</p><small>© <span id="year"></span> HerbalTea. Demo website.</small></footer>
+
+<div class="overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Shopping bag"><div class="cart-header"><h3>Your tea bag</h3><button id="cartClose" aria-label="Close bag">×</button></div><div id="cartItems" class="cart-items"></div><div class="cart-footer"><div><span>Subtotal</span><strong id="cartSubtotal">₹0</strong></div><button class="btn btn-primary" id="checkoutBtn">Continue</button><small>Demo cart only. Checkout is not connected.</small></div></aside>
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
